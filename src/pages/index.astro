@@ -1,75 +1,50 @@
 ---
-import Container from "@/components/container.astro";
-import Cta from "@/components/cta.astro";
-import Features from "@/components/features.astro";
-import Hero from "@/components/hero.astro";
-import Logos from "@/components/logos.astro";
 import NewLayout from "@/layouts/NewLayout.astro";
-import FiveSteps from "@/components/fivesteps.astro";
-import Migrations from "@/components/migrations.astro";
+import Hero from "@/components/hero.astro";
+import BookingButton from "@/components/bookingbutton.astro";
 
+const areas = [
+  ["Enterprise discovery", "Understanding complex systems and their underlying business intent."],
+  ["Autonomous engineering", "Developing repeatable, AI-native approaches to transformation."],
+  ["Legacy modernisation", "Accelerating the journey towards modern enterprise architectures."],
+];
 ---
-
-<NewLayout title="fast-fwd.ai | Accelerate Legacy Code Modernization with AI"
-  description="fast-fwd.ai takes your old applications and gives them a fresh start—fast, smart, and AI-powered. Modernization doesn’t have to be a headache!">
-
-  <div class="flyer-row">
-    <Container class="flyer-box" padding="px-10 pt-5 pb-5">
-      <h1 class="text-3xl lg:text-5xl xl:text-5xl  pb-1 xl:tracking-tighter">
-        Modernize
-      </h1>
-      <h1 class="text-4xl lg:text-8xl xl:text-8xl font-bold font-retro pb-1">
-        Legacy Applications
-      </h1>
-      <h1 class="text-3xl lg:text-5xl xl:text-5xl pb-1 xl:tracking-tighter">
-  with
-  <span class="lowercase text-white bg-black italic pl-4 pr-4">
-    fast-fwd.ai
-  </span>
-</h1>
-    </Container>
-  </div>
-
-  <div class="flyer-row">
-    <Container class="flyer-style-container" padding="px-5">
-      <p class="text-lg text-slate-600">
-        Leverage the power of generative AI to streamline legacy application upgrades.
-      </p>
-      <p class="text-lg text-slate-600">
-        Improve efficiency, reduce downtime, and optimize your codebase for the future. From upgrading frameworks to generating test suites and documentation, fast-fwd streamlines your transformation—fast, efficient, and risk-free.
-      </p>
-    </Container>
-  </div>
-
-  <div class="flyer-row">
-    <Container class="flyer-title" padding="px-10 pt-2 pb-2">
-      <h1 class="text-4xl lg:text-6xl xl:text-6xl pb-1 xl:tracking-tighter">
-        FIVE STEPS TO SUCCESS
-      </h1>
-    </Container>
-  </div>
-
-  <div class="flyer-row pt-1">
-    <Container padding="px-10 pt-2 pb-2 w-full">
-      <FiveSteps/>
-    </Container>
-  </div>
-
-  <div class="flyer-row">
-    <Container class="border-t-2 border-black bg-gray-100">
-      <h1 class="pt-5 text-4xl lg:text-4xl xl:text-4xl pb-1 xl:tracking-tighter"> Modernization for Any Application – Big or Small
-      </h1>
-      <p class="text-lg text-slate-600 pb-5">
-No matter the size or complexity of your legacy application, from monolithic enterprise systems to lightweight apps, our AI-powered approach is customized to meet the unique needs
-
-      </p>
-       <Migrations/>
-    </Container>
-  </div>
-
-  <div class="flyer-row">
-    <Container padding="bg-black px-10 pt-2 pb-2 w-full">
-      <Cta />
-    </Container>
-  </div>
+<NewLayout title="fast-fwd.ai | Rethinking enterprise modernisation"
+  description="Exploring how autonomous engineering can transform the way enterprises understand, evolve and modernise their technology.">
+  <Hero />
+  <section class="bg-ink text-ivory">
+    <div class="wrap band grid gap-8 md:grid-cols-[1fr_2.4fr]">
+      <div class="flex items-center self-start gap-3 md:mt-3 font-mono uppercase tracking-widest text-sm text-gold">
+        <span class="size-2.5 bg-current"></span> Our perspective
+      </div>
+      <div>
+        <h2 class="text-gold">The world has changed.</h2>
+        <p class="mt-8 max-w-[53ch]">Building software is becoming faster. Understanding complex legacy systems, preserving business knowledge and defining the right outcomes remain significant challenges.</p>
+        <p class="mt-6 font-semibold text-gold">We believe modernisation should start there.</p>
+      </div>
+    </div>
+  </section>
+  <section class="bg-ivory">
+    <div class="wrap band">
+      <h2>Where we’re exploring</h2>
+      <ul class="grid md:grid-cols-3 mt-12 gap-y-8">
+        {areas.map(([title, detail], i) => (
+          <li class="border-t pr-5">
+            <div class="font-mono text-sm pt-4 pb-6" aria-hidden="true">0{i+1}</div>
+            <h3>{title}</h3>
+            <p class="mt-4 text-lg max-w-[34ch]">{detail}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="border-t mt-10 pt-6 text-lg">One example is legacy analytics and data modernisation. How can autonomous engineering help teams move to a new data platform while preserving the business rules behind their reports?</p>
+    </div>
+  </section>
+  <section class="wrap band" id="conversation">
+    <h2>Let’s explore what’s possible.</h2>
+    <p class="mt-7 max-w-[56ch]">We’re interested in conversations with enterprise leaders, technology providers and implementation partners who are rethinking modernisation.</p>
+    <div class="flex flex-wrap gap-6 items-center mt-9">
+      <BookingButton />
+      <a class="underline underline-offset-4" href="/contact" data-engagement="form">Send a message</a>
+    </div>
+  </section>
 </NewLayout>

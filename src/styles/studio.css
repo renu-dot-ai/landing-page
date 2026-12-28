@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #171717;
+  --color-gold: #e9b83c;
+  --color-ivory: #f6f4ed;
+  --font-sans: Inter, sans-serif;
+}
+
+body { @apply bg-gold text-ink; }
+.wrap { width: min(88%, 1360px); margin-inline: auto; }
+.band { padding-block: clamp(4rem, 7.5vw, 8rem); }
+h1, h2, h3 { font-weight: 620; line-height: 1.02; letter-spacing: -.06em; }
+h1 { font-size: min(11.2vw, 6.55rem); }
+h2 { font-size: clamp(2.4rem, 5vw, 5rem); }
+h3 { font-size: clamp(1.55rem, 2.3vw, 2.25rem); }
+p { font-size: clamp(1.08rem, 1.55vw, 1.5rem); line-height: 1.45; letter-spacing: -.025em; }
+.action {
+  @apply inline-flex items-center justify-center gap-4 rounded-full bg-ink text-ivory font-semibold px-5 py-3 leading-5;
+}
+.action span { font-size: 1.35em; }
+.action:hover { @apply bg-ivory text-ink; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.action:focus-visible { outline-color: var(--color-ink); }
+@media (min-width: 800px) {
+  h1 { font-size: min(6.65vw, 6.45rem); }
+}
+@media (max-width: 400px) {
+  .action { @apply gap-2 px-4 text-sm; }
+}
