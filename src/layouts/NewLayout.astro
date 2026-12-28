@@ -15,7 +15,8 @@ const home = Astro.url.pathname === "/";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
     <SEO title={title} description={description} canonical={new URL(Astro.url.pathname, Astro.site).href} />
     <PostHog />
   </head>
